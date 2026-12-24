@@ -9,6 +9,13 @@ form button { grid-column: 1 / -1; background: #2563eb; color: white; border: 0;
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 10px; border: 1px solid #ddd; text-align: left; vertical-align: top; }
 .status { padding: 6px; }
+.status-antri { background: #e5e7eb; color: #374151; }
+.status-progress { background: #dbeafe; color: #1d4ed8; }
+.status-selesai { background: #dcfce7; color: #15803d; }
+.status-publish { background: #ede9fe; color: #6d28d9; }
+.status-batal { background: #fee2e2; color: #b91c1c; }
+.status-revisi { background: #ffedd5; color: #c2410c; }
+.history-item { display: inline-block; margin: 2px 0; padding: 3px 6px; border-radius: 999px; font-size: 12px; }
 .delete { margin-left: 6px; }
 #message { min-height: 20px; color: #b91c1c; }
 @media (max-width: 700px) {

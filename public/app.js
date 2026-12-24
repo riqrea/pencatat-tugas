@@ -15,16 +15,37 @@ async function loadTasks() {
       <td>${escapeHtml(task.tugas)}</td>
       <td>${escapeHtml(task.keterangan || "")}</td>
       <td>
-        <select class="status" data-id="${task.id}">
-          <option value="antri" ${task.status === "antri" ? "selected" : ""}>Antri</option>
-          <option value="selesai" ${task.status === "selesai" ? "selected" : ""}>Selesai</option>
-          <option value="dibatalkan" ${task.status === "dibatalkan" ? "selected" : ""}>Dibatalkan</option>
+        <select class="status status-${task.status}" data-id="${task.id}">
+          ${statusOptions(task.status)}
         </select>
       </td>
+      <td>${renderHistory(task.history)}</td>
       <td><button type="button" class="delete" data-id="${task.id}">Hapus</button></td>
     `;
     tasksBody.appendChild(row);
   });
+}
+
+const STATUS_LABELS = {
+  antri: "Antri",
+  progress: "Progress",
+  selesai: "Selesai",
+  publish: "Publish",
+  batal: "Batal",
+  revisi: "Revisi"
+};
+
+function statusOptions(current) {
+  return Object.entries(STATUS_LABELS).map(([value, label]) =>
+    `<option value="${value}" ${current === value ? "selected" : ""}>${label}</option>`
+  ).join("");
+}
+
+function renderHistory(history = []) {
+  if (!history.length) return "-";
+  return history.map((item) =>
+    `<span class="history-item status-${item.status}">${escapeHtml(STATUS_LABELS[item.status] || item.status)} · ${escapeHtml(item.changed_at)}</span>`
+  ).join("<br>");
 }
 
 function escapeHtml(value) {
@@ -56,11 +77,12 @@ form.addEventListener("submit", async (event) => {
 
 tasksBody.addEventListener("change", async (event) => {
   if (!event.target.classList.contains("status")) return;
-  await fetch(`/api/tugas/${event.target.dataset.id}/status`, {
+  const response = await fetch(`/api/tugas/${event.target.dataset.id}/status`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ status: event.target.value })
   });
+  if (response.ok) await loadTasks();
 });
 
 tasksBody.addEventListener("click", async (event) => {
