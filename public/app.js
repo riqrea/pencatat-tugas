@@ -4,12 +4,29 @@ const message = document.querySelector("#message");
 const editDialog = document.querySelector("#edit-dialog");
 const editForm = document.querySelector("#edit-form");
 const editMessage = document.querySelector("#edit-message");
+const filterApp = document.querySelector("#filter-app");
+const filterModule = document.querySelector("#filter-module");
+const filterStatus = document.querySelector("#filter-status");
+const resetFilters = document.querySelector("#reset-filters");
 let editingTaskId = null;
+let allTasks = [];
 
 async function loadTasks() {
   const response = await fetch("/api/tugas");
-  const tasks = await response.json();
+  allTasks = await response.json();
+  renderTasks();
+}
+
+function renderTasks() {
   tasksBody.innerHTML = "";
+  const appQuery = filterApp.value.trim().toLowerCase();
+  const moduleQuery = filterModule.value.trim().toLowerCase();
+  const statusQuery = filterStatus.value;
+  const tasks = allTasks.filter((task) =>
+    task.nama_aplikasi.toLowerCase().includes(appQuery) &&
+    task.modul.toLowerCase().includes(moduleQuery) &&
+    (!statusQuery || task.status === statusQuery)
+  );
 
   tasks.forEach((task) => {
     const row = document.createElement("tr");
@@ -135,5 +152,16 @@ editForm.addEventListener("submit", async (event) => {
 });
 
 document.querySelector("#cancel-edit").addEventListener("click", () => editDialog.close());
+
+[filterApp, filterModule, filterStatus].forEach((control) => {
+  control.addEventListener(control.tagName === "SELECT" ? "change" : "input", renderTasks);
+});
+
+resetFilters.addEventListener("click", () => {
+  filterApp.value = "";
+  filterModule.value = "";
+  filterStatus.value = "";
+  renderTasks();
+});
 
 loadTasks();

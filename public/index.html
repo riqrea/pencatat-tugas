@@ -27,6 +27,20 @@
     </form>
 
     <p id="message"></p>
+    <section class="filters" aria-label="Filter tugas">
+      <input id="filter-app" type="search" placeholder="Filter nama aplikasi">
+      <input id="filter-module" type="search" placeholder="Filter modul">
+      <select id="filter-status">
+        <option value="">Semua status</option>
+        <option value="antri">Antri</option>
+        <option value="progress">Progress</option>
+        <option value="selesai">Selesai</option>
+        <option value="publish">Publish</option>
+        <option value="batal">Batal</option>
+        <option value="revisi">Revisi</option>
+      </select>
+      <button type="button" id="reset-filters">Reset</button>
+    </section>
     <div class="table-wrap">
       <table>
         <thead>

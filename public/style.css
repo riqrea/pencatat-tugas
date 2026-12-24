@@ -24,8 +24,12 @@ dialog h2 { margin: 0 0 4px; }
 .dialog-actions { display: flex; gap: 8px; }
 .dialog-actions button { flex: 1; }
 #edit-message { min-height: 20px; color: #b91c1c; margin: 0; }
+.filters { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 8px; margin: 16px 0 0; }
+.filters input, .filters select { width: 100%; }
+.filters button { background: #64748b; color: white; border: 0; border-radius: 4px; cursor: pointer; }
 @media (max-width: 700px) {
   form { grid-template-columns: 1fr; }
   textarea { grid-column: auto; }
   form button { grid-column: auto; }
+  .filters { grid-template-columns: 1fr; }
 }
