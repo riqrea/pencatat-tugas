@@ -41,7 +41,7 @@ function renderTasks() {
         </select>
       </td>
       <td>${renderHistory(task.history)}</td>
-      <td>
+      <td class="action-buttons">
         <button type="button" class="edit" data-id="${task.id}">Edit</button>
         <button type="button" class="delete" data-id="${task.id}">Hapus</button>
       </td>
