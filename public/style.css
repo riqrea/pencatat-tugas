@@ -28,9 +28,20 @@ dialog h2 { margin: 0 0 4px; }
 .filters { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 8px; margin: 16px 0 0; }
 .filters input, .filters select { width: 100%; }
 .filters button { background: #64748b; color: white; border: 0; border-radius: 4px; cursor: pointer; }
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid #cbd5e1; }
+.tab-button { border: 0; border-bottom: 3px solid transparent; background: transparent; cursor: pointer; color: #475569; }
+.tab-button.active { border-bottom-color: #2563eb; color: #1d4ed8; font-weight: bold; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.update-form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; background: white; padding: 16px; border-radius: 8px; }
+.update-form textarea { grid-column: 1 / -1; min-height: 70px; }
+.update-form > button { grid-column: 1 / -1; }
+.commit-item { font-family: monospace; font-size: 12px; padding: 2px 0; }
 @media (max-width: 700px) {
   form { grid-template-columns: 1fr; }
   textarea { grid-column: auto; }
   form button { grid-column: auto; }
   .filters { grid-template-columns: 1fr; }
+  .update-form { grid-template-columns: 1fr; }
+  .update-form textarea, .update-form > button { grid-column: auto; }
 }

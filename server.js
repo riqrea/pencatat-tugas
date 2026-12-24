@@ -89,6 +89,18 @@ async function initializeDatabase() {
     FROM tugas t
     WHERE NOT EXISTS (SELECT 1 FROM status_history h WHERE h.tugas_id = t.id)
   `);
+
+  await run(`
+    CREATE TABLE IF NOT EXISTS pembaharuan (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      isi TEXT NOT NULL,
+      nama_aplikasi TEXT NOT NULL,
+      tanggal_pembaharuan TEXT NOT NULL,
+      keterangan TEXT,
+      daftar_commit TEXT,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
 }
 
 app.get("/api/tugas", async (_request, response) => {
@@ -174,6 +186,59 @@ app.delete("/api/tugas/:id", async (request, response) => {
   try {
     await run("DELETE FROM status_history WHERE tugas_id = ?", [request.params.id]);
     await run("DELETE FROM tugas WHERE id = ?", [request.params.id]);
+    response.json({ ok: true });
+  } catch (error) {
+    response.status(500).json({ error: error.message });
+  }
+});
+
+app.get("/api/pembaharuan", async (_request, response) => {
+  try {
+    response.json(await all("SELECT * FROM pembaharuan ORDER BY tanggal_pembaharuan DESC, id DESC"));
+  } catch (error) {
+    response.status(500).json({ error: error.message });
+  }
+});
+
+app.post("/api/pembaharuan", async (request, response) => {
+  const { isi, nama_aplikasi, tanggal_pembaharuan, keterangan = "", daftar_commit = "" } = request.body;
+  if (!isi?.trim() || !nama_aplikasi?.trim() || !tanggal_pembaharuan) {
+    return response.status(400).json({ error: "Isi, aplikasi, dan tanggal pembaharuan wajib diisi." });
+  }
+  try {
+    const result = await run(
+      `INSERT INTO pembaharuan (isi, nama_aplikasi, tanggal_pembaharuan, keterangan, daftar_commit)
+       VALUES (?, ?, ?, ?, ?)`,
+      [isi.trim(), nama_aplikasi.trim(), tanggal_pembaharuan, keterangan.trim(), daftar_commit.trim()]
+    );
+    response.status(201).json({ id: result.lastID });
+  } catch (error) {
+    response.status(500).json({ error: error.message });
+  }
+});
+
+app.put("/api/pembaharuan/:id", async (request, response) => {
+  const { isi, nama_aplikasi, tanggal_pembaharuan, keterangan = "", daftar_commit = "" } = request.body;
+  if (!isi?.trim() || !nama_aplikasi?.trim() || !tanggal_pembaharuan) {
+    return response.status(400).json({ error: "Isi, aplikasi, dan tanggal pembaharuan wajib diisi." });
+  }
+  try {
+    const current = await get("SELECT id FROM pembaharuan WHERE id = ?", [request.params.id]);
+    if (!current) return response.status(404).json({ error: "Pembaharuan tidak ditemukan." });
+    await run(
+      `UPDATE pembaharuan SET isi = ?, nama_aplikasi = ?, tanggal_pembaharuan = ?, keterangan = ?, daftar_commit = ?
+       WHERE id = ?`,
+      [isi.trim(), nama_aplikasi.trim(), tanggal_pembaharuan, keterangan.trim(), daftar_commit.trim(), request.params.id]
+    );
+    response.json({ ok: true });
+  } catch (error) {
+    response.status(500).json({ error: error.message });
+  }
+});
+
+app.delete("/api/pembaharuan/:id", async (request, response) => {
+  try {
+    await run("DELETE FROM pembaharuan WHERE id = ?", [request.params.id]);
     response.json({ ok: true });
   } catch (error) {
     response.status(500).json({ error: error.message });

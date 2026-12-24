@@ -9,55 +9,89 @@
 <body>
   <main>
     <h1>Pencatat Tugas</h1>
+    <nav class="tabs" aria-label="Tab aplikasi">
+      <button type="button" class="tab-button active" data-tab="tasks-tab">Pencatat Tugas</button>
+      <button type="button" class="tab-button" data-tab="updates-tab">Pencatat Pembaharuan</button>
+    </nav>
 
-    <form id="task-form">
-      <input name="nama_aplikasi" placeholder="Nama aplikasi" required>
-      <input name="modul" placeholder="Modul" required>
-      <input name="tugas" placeholder="Tugas" required>
-      <textarea name="keterangan" placeholder="Keterangan"></textarea>
-      <select name="status">
-        <option value="antri">Antri</option>
-        <option value="progress">Progress</option>
-        <option value="selesai">Selesai</option>
-        <option value="publish">Publish</option>
-        <option value="batal">Batal</option>
-        <option value="revisi">Revisi</option>
-      </select>
-      <button type="submit">Tambah Tugas</button>
-    </form>
+    <section id="tasks-tab" class="tab-panel active">
+      <form id="task-form">
+        <input name="nama_aplikasi" placeholder="Nama aplikasi" required>
+        <input name="modul" placeholder="Modul" required>
+        <input name="tugas" placeholder="Tugas" required>
+        <textarea name="keterangan" placeholder="Keterangan"></textarea>
+        <select name="status">
+          <option value="antri">Antri</option>
+          <option value="progress">Progress</option>
+          <option value="selesai">Selesai</option>
+          <option value="publish">Publish</option>
+          <option value="batal">Batal</option>
+          <option value="revisi">Revisi</option>
+        </select>
+        <button type="submit">Tambah Tugas</button>
+      </form>
 
-    <p id="message"></p>
-    <section class="filters" aria-label="Filter tugas">
-      <input id="filter-app" type="search" placeholder="Filter nama aplikasi">
-      <input id="filter-module" type="search" placeholder="Filter modul">
-      <select id="filter-status">
-        <option value="">Semua status</option>
-        <option value="antri">Antri</option>
-        <option value="progress">Progress</option>
-        <option value="selesai">Selesai</option>
-        <option value="publish">Publish</option>
-        <option value="batal">Batal</option>
-        <option value="revisi">Revisi</option>
-      </select>
-      <button type="button" id="reset-filters">Reset</button>
+      <p id="message"></p>
+      <section class="filters" aria-label="Filter tugas">
+        <input id="filter-app" type="search" placeholder="Filter nama aplikasi">
+        <input id="filter-module" type="search" placeholder="Filter modul">
+        <select id="filter-status">
+          <option value="">Semua status</option>
+          <option value="antri">Antri</option>
+          <option value="progress">Progress</option>
+          <option value="selesai">Selesai</option>
+          <option value="publish">Publish</option>
+          <option value="batal">Batal</option>
+          <option value="revisi">Revisi</option>
+        </select>
+        <button type="button" id="reset-filters">Reset</button>
+      </section>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nama Aplikasi</th>
+              <th>Modul</th>
+              <th>Tugas</th>
+              <th>Keterangan</th>
+              <th>Status</th>
+              <th>History Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tasks"></tbody>
+        </table>
+      </div>
     </section>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Nama Aplikasi</th>
-            <th>Modul</th>
-            <th>Tugas</th>
-            <th>Keterangan</th>
-            <th>Status</th>
-            <th>History Status</th>
-            <th>Aksi</th>
-          </tr>
-        </thead>
-        <tbody id="tasks"></tbody>
-      </table>
-    </div>
+
+    <section id="updates-tab" class="tab-panel">
+      <form id="update-form" class="update-form">
+        <input name="isi" placeholder="Isi pembaharuan" required>
+        <input name="nama_aplikasi" placeholder="Aplikasi" required>
+        <input name="tanggal_pembaharuan" type="date" required>
+        <textarea name="keterangan" placeholder="Keterangan"></textarea>
+        <textarea name="daftar_commit" placeholder="Daftar commit (satu per baris)"></textarea>
+        <button type="submit">Tambah Pembaharuan</button>
+      </form>
+      <p id="update-message"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Isi</th>
+              <th>Aplikasi</th>
+              <th>Tanggal Pembaharuan</th>
+              <th>Keterangan</th>
+              <th>Daftar Commit</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="updates"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
+
   <dialog id="edit-dialog">
     <form id="edit-form">
       <h2>Edit Tugas</h2>
@@ -80,6 +114,23 @@
       </div>
     </form>
   </dialog>
+
+  <dialog id="edit-update-dialog">
+    <form id="edit-update-form" class="update-form">
+      <h2>Edit Pembaharuan</h2>
+      <input name="isi" placeholder="Isi pembaharuan" required>
+      <input name="nama_aplikasi" placeholder="Aplikasi" required>
+      <input name="tanggal_pembaharuan" type="date" required>
+      <textarea name="keterangan" placeholder="Keterangan"></textarea>
+      <textarea name="daftar_commit" placeholder="Daftar commit (satu per baris)"></textarea>
+      <p id="edit-update-message"></p>
+      <div class="dialog-actions">
+        <button type="submit">Simpan</button>
+        <button type="button" id="cancel-edit-update">Batal</button>
+      </div>
+    </form>
+  </dialog>
   <script src="app.js"></script>
+  <script src="updates.js"></script>
 </body>
 </html>
