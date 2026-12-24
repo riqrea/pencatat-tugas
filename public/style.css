@@ -18,6 +18,12 @@ th, td { padding: 10px; border: 1px solid #ddd; text-align: left; vertical-align
 .history-item { display: inline-block; margin: 2px 0; padding: 3px 6px; border-radius: 999px; font-size: 12px; }
 .delete { margin-left: 6px; }
 #message { min-height: 20px; color: #b91c1c; }
+dialog { width: min(520px, calc(100% - 32px)); border: 0; border-radius: 8px; padding: 0; }
+dialog form { display: grid; grid-template-columns: 1fr; }
+dialog h2 { margin: 0 0 4px; }
+.dialog-actions { display: flex; gap: 8px; }
+.dialog-actions button { flex: 1; }
+#edit-message { min-height: 20px; color: #b91c1c; margin: 0; }
 @media (max-width: 700px) {
   form { grid-template-columns: 1fr; }
   textarea { grid-column: auto; }

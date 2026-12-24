@@ -14,3 +14,5 @@ Buka `http://localhost:3000`.
 Data disimpan otomatis di `data.sqlite`.
 
 Status tugas: Antri, Progress, Selesai, Publish, Batal, dan Revisi. Setiap perpindahan status dicatat dalam history status.
+
+Isi tugas dapat diedit dari tombol Edit pada tabel.

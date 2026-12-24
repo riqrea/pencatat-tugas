@@ -44,6 +44,28 @@
       </table>
     </div>
   </main>
+  <dialog id="edit-dialog">
+    <form id="edit-form">
+      <h2>Edit Tugas</h2>
+      <input name="nama_aplikasi" placeholder="Nama aplikasi" required>
+      <input name="modul" placeholder="Modul" required>
+      <input name="tugas" placeholder="Tugas" required>
+      <textarea name="keterangan" placeholder="Keterangan"></textarea>
+      <select name="status">
+        <option value="antri">Antri</option>
+        <option value="progress">Progress</option>
+        <option value="selesai">Selesai</option>
+        <option value="publish">Publish</option>
+        <option value="batal">Batal</option>
+        <option value="revisi">Revisi</option>
+      </select>
+      <p id="edit-message"></p>
+      <div class="dialog-actions">
+        <button type="submit">Simpan</button>
+        <button type="button" id="cancel-edit">Batal</button>
+      </div>
+    </form>
+  </dialog>
   <script src="app.js"></script>
 </body>
 </html>

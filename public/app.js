@@ -1,6 +1,10 @@
 const form = document.querySelector("#task-form");
 const tasksBody = document.querySelector("#tasks");
 const message = document.querySelector("#message");
+const editDialog = document.querySelector("#edit-dialog");
+const editForm = document.querySelector("#edit-form");
+const editMessage = document.querySelector("#edit-message");
+let editingTaskId = null;
 
 async function loadTasks() {
   const response = await fetch("/api/tugas");
@@ -20,7 +24,10 @@ async function loadTasks() {
         </select>
       </td>
       <td>${renderHistory(task.history)}</td>
-      <td><button type="button" class="delete" data-id="${task.id}">Hapus</button></td>
+      <td>
+        <button type="button" class="edit" data-id="${task.id}">Edit</button>
+        <button type="button" class="delete" data-id="${task.id}">Hapus</button>
+      </td>
     `;
     tasksBody.appendChild(row);
   });
@@ -86,10 +93,47 @@ tasksBody.addEventListener("change", async (event) => {
 });
 
 tasksBody.addEventListener("click", async (event) => {
+  if (event.target.classList.contains("edit")) {
+    const id = event.target.dataset.id;
+    const response = await fetch("/api/tugas");
+    const tasks = await response.json();
+    const task = tasks.find((item) => item.id === Number(id));
+    if (!task) return;
+    editingTaskId = task.id;
+    editForm.elements.nama_aplikasi.value = task.nama_aplikasi;
+    editForm.elements.modul.value = task.modul;
+    editForm.elements.tugas.value = task.tugas;
+    editForm.elements.keterangan.value = task.keterangan || "";
+    editForm.elements.status.value = task.status;
+    editMessage.textContent = "";
+    editDialog.showModal();
+    return;
+  }
+
   if (!event.target.classList.contains("delete")) return;
   if (!confirm("Hapus tugas ini?")) return;
   await fetch(`/api/tugas/${event.target.dataset.id}`, { method: "DELETE" });
   await loadTasks();
 });
+
+editForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  editMessage.textContent = "";
+  const data = Object.fromEntries(new FormData(editForm));
+  const response = await fetch(`/api/tugas/${editingTaskId}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+  if (!response.ok) {
+    const result = await response.json();
+    editMessage.textContent = result.error;
+    return;
+  }
+  editDialog.close();
+  await loadTasks();
+});
+
+document.querySelector("#cancel-edit").addEventListener("click", () => editDialog.close());
 
 loadTasks();

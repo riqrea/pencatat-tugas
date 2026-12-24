@@ -126,6 +126,32 @@ app.post("/api/tugas", async (request, response) => {
   }
 });
 
+app.put("/api/tugas/:id", async (request, response) => {
+  const { nama_aplikasi, modul, tugas, keterangan = "", status } = request.body;
+  if (!nama_aplikasi?.trim() || !modul?.trim() || !tugas?.trim()) {
+    return response.status(400).json({ error: "Nama aplikasi, modul, dan tugas wajib diisi." });
+  }
+  if (!STATUSES.includes(status)) {
+    return response.status(400).json({ error: "Status tidak valid." });
+  }
+
+  try {
+    const current = await get("SELECT status FROM tugas WHERE id = ?", [request.params.id]);
+    if (!current) return response.status(404).json({ error: "Tugas tidak ditemukan." });
+    await run(
+      `UPDATE tugas SET nama_aplikasi = ?, modul = ?, tugas = ?, keterangan = ?, status = ?
+       WHERE id = ?`,
+      [nama_aplikasi.trim(), modul.trim(), tugas.trim(), keterangan.trim(), status, request.params.id]
+    );
+    if (current.status !== status) {
+      await run("INSERT INTO status_history (tugas_id, status) VALUES (?, ?)", [request.params.id, status]);
+    }
+    response.json({ ok: true });
+  } catch (error) {
+    response.status(500).json({ error: error.message });
+  }
+});
+
 app.patch("/api/tugas/:id/status", async (request, response) => {
   const { status } = request.body;
   if (!STATUSES.includes(status)) {
